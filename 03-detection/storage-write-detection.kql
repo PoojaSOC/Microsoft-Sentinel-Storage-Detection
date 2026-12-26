@@ -1,0 +1,21 @@
+```kql
+// Project: FinRetail Global - Project 04
+// Detection: Sensitive Storage Account Write
+// Purpose: Identify successful account-level write operations
+// Monitored storage account: stfrcustp04pooja01
+// Data source: AzureActivity
+
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE"
+| where ActivityStatusValue =~ "Success"
+| extend ResourceScope = tostring(parse_json(tostring(Authorization)).scope)
+| where ResourceScope endswith "/storageaccounts/stfrcustp04pooja01"
+| project
+    TimeGenerated,
+    OperationNameValue,
+    ActivityStatusValue,
+    ResourceScope,
+    Caller,
+    CorrelationId
+| order by TimeGenerated desc
+```
