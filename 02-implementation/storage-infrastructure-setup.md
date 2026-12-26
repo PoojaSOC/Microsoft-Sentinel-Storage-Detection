@@ -1,8 +1,10 @@
-#  Storage Infrastructure Setup
+# Storage Infrastructure Setup
 
 ## 1. Overview
 
-I deployed two Azure Storage Accounts for the FinRetail Global storage monitoring project. The purpose was to establish a monitored account and a separate comparison account so I could validate the scope and accuracy of the Microsoft Sentinel detection.
+I deployed two Azure Storage Accounts for the FinRetail Global storage monitoring project.
+
+The purpose was to establish a monitored account and a separate comparison account so I could validate the scope and accuracy of the Microsoft Sentinel detection.
 
 The environment uses synthetic test data only. No real customer records were uploaded.
 
@@ -41,6 +43,10 @@ I have not included other security settings as confirmed controls here because t
 | Performance tier | Not recorded in this document |
 | Redundancy | Not recorded in this document |
 
+**Storage account security configuration checks**
+
+![Storage security checks results](../Screenshots-Sanitized/04-storage-security-checks-results.png)
+
 ## 5. Blob Container and Test File
 
 I used a private blob container to carry out a controlled storage access test.
@@ -54,6 +60,14 @@ I used a private blob container to carry out a controlled storage access test.
 I uploaded the test file and then performed a download to check that the storage access operation worked. The download returned **HTTP 200**, indicating that the request completed successfully.
 
 This test helped me review storage data-plane activity. It is separate from the management-plane account-level write activity targeted by the Sentinel detection rule.
+
+**Successful Blob data access validation**
+
+![Successful Blob data access validation](../Screenshots-Sanitized/14-blob-data-access-validation-success.png)
+
+**Validation file downloaded successfully**
+
+![Validation file downloaded successfully](../Screenshots-Sanitized/15-blob-validation-file-downloaded.png)
 
 ## 6. Management-Plane and Data-Plane Activity
 
@@ -75,13 +89,3 @@ The following resources were used in the storage infrastructure setup.
 | Resource Group | `rg-fr-soc-p04` | Organises project resources |
 | Monitored Storage Account | `stfrcustp04pooja01` | Target for account-level write monitoring |
 | Comparison Storage Account | `stfrcontrolp04pooja01` | Separate account for scope validation |
-| Blob Container | `lab-validation` | Holds synthetic validation content |
-| Test File | `soc-validation.txt` | Used for controlled upload and download testing |
-
-## 8. Outcome
-
-The two storage accounts and the validation container were available for the Sentinel monitoring work.
-
-The controlled blob download completed successfully with HTTP 200. I also kept the monitored and comparison accounts separate so that the detection could focus on the intended storage resource.
-
-This completed the storage infrastructure preparation needed for the next stage: configuring Microsoft Sentinel and connecting Azure Activity logs.
