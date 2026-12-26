@@ -38,48 +38,35 @@ The architecture below illustrates the end-to-end monitoring workflow, from cont
 
 ```mermaid
 flowchart TD
-    A["👨‍💻 Azure Administrator<br/>Controlled Administrative Changes"]
+    A["Azure Administrator"]
+    B["Monitored Storage Account<br/>stfrcustp04pooja01"]
+    C["Comparison Storage Account<br/>stfrcontrolp04pooja01"]
+    D["Azure Activity Logs"]
+    E["Log Analytics Workspace<br/>law-fr-soc-p04"]
+    F["Microsoft Sentinel"]
+    G["KQL Detection<br/>Successful account-level writes"]
+    H["Scheduled Analytics Rule<br/>Every 5 minutes"]
+    I["Security Incidents<br/>2 incidents generated"]
+    J["SOC Analyst Investigation"]
+    K{"Authorised test activity?"}
+    L["Benign Positive<br/>Security Testing"]
+    M["Further Investigation<br/>Verify change approval"]
 
-    A --> B["🗄️ Monitored Storage Account<br/>stfrcustp04pooja01"]
-    A --> C["🗄️ Comparison Storage Account<br/>stfrcontrolp04pooja01"]
-
-    B --> D["📋 Azure Activity Logs"]
+    A --> B
+    A --> C
+    B --> D
     C --> D
-
-    D --> E["📊 Log Analytics Workspace<br/>law-fr-soc-p04"]
-
-    E --> F["🛡️ Microsoft Sentinel"]
-    F --> G["🔎 KQL Detection Query<br/>Successful Account-Level Writes"]
-
-    G --> H["⏱️ Scheduled Analytics Rule<br/>5-Minute Frequency"]
-
-    H --> I["🚨 Security Incidents<br/>2 Incidents Generated"]
-
-    I --> J["👩‍💻 SOC Analyst Investigation"]
-
-    J --> K{"Authorised Test Activity?"}
-
-    K -->|Yes| L["✅ Benign Positive<br/>Security Testing"]
-
-    K -->|No / Unknown| M["🔍 Further Investigation<br/>Verify Change Approval"]
-
-    C -.-> N["Excluded from Monitored<br/>Account Detection Scope"]
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style B fill:#d1fae5,stroke:#059669,color:#065f46
-    style C fill:#fef3c7,stroke:#d97706,color:#92400e
-    style D fill:#e0e7ff,stroke:#4f46e5,color:#312e81
-    style E fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
-    style F fill:#ddd6fe,stroke:#6d28d9,color:#4c1d95
-    style G fill:#cffafe,stroke:#0891b2,color:#164e63
-    style H fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style I fill:#fee2e2,stroke:#dc2626,color:#991b1b
-    style J fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    style K fill:#fef3c7,stroke:#d97706,color:#92400e
-    style L fill:#d1fae5,stroke:#059669,color:#065f46
-    style M fill:#ffedd5,stroke:#ea580c,color:#9a3412
-    style N fill:#fef3c7,stroke:#d97706,color:#92400e
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -->|Yes| L
+    K -->|No / Unknown| M
 ```
+
 
 ##  Project Roadmap
 
