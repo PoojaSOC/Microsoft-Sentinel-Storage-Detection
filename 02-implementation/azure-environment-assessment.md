@@ -2,57 +2,71 @@
 
 ## 1. Business Objective
 
-Before implementing Microsoft Sentinel, I reviewed the Azure environment and identified the resources required for monitoring sensitive Azure Storage account changes.
+Before implementing Microsoft Sentinel, I assessed the Azure environment to identify the infrastructure and resources required to monitor sensitive Azure Storage account configuration changes.
 
-The purpose of this assessment was to understand the available infrastructure and prepare the environment for log collection, detection development and security investigation.
+The assessment focused on understanding the available Azure resources, preparing the environment for log collection, and establishing the foundation for security monitoring and investigation.
 
 ## 2. Azure Subscription Assessment
 
-I initially worked with the temporary lab environment. Due to its time and access limitations, I decided to continue the practical implementation using my own Azure subscription.
+The initial practical work was started in a temporary lab environment. Due to time and access limitations, implementation continued using my own Azure subscription.
 
-This gave me better continuity and control over the resources used throughout the project.
+This provided a consistent environment for deploying resources, configuring Microsoft Sentinel, and carrying out the practical monitoring and validation activities.
 
 ## 3. Azure Infrastructure Assessment
 
-I prepared the following Azure resources for the project:
+The following Azure infrastructure was identified and prepared for Project 04.
 
-| Resource | Name | Purpose |
-|---|---|---|
-| Resource Group | `rg-fr-soc-p04` | Holds the project resources |
-| Log Analytics Workspace | `law-fr-soc-p04` | Collects and stores monitoring data |
-| Azure Region | Australia East | Hosts the project resources |
-| Microsoft Sentinel | Enabled on the workspace | Security monitoring and investigation |
+| Resource | Configuration |
+|---|---|
+| Resource Group | `rg-fr-soc-p04` |
+| Log Analytics Workspace | `law-fr-soc-p04` |
+| Azure Region | Australia East |
+| SIEM Platform | Microsoft Sentinel |
+
+The Log Analytics Workspace provides the central location for collecting and querying Azure activity data. Microsoft Sentinel was connected to the workspace to support security monitoring and detection.
+
+![Log Analytics workspace deployment completed successfully](../Screenshots-Sanitized/01-log-analytics-workspace-deployment-success.png)
+
+ Successful deployment of the Log Analytics Workspace.*
+
+![Log Analytics workspace overview](../Screenshots-Sanitized/02-workspace-overview.png)
+
+ Overview of the Project 04 Log Analytics Workspace.*
 
 ## 4. Storage Environment Assessment
 
-Two storage accounts were used to establish the monitoring scope.
+Two Azure Storage accounts were identified for the monitoring and validation activities.
 
 | Storage Account | Purpose |
 |---|---|
-| `stfrcustp04pooja01` | Main storage account monitored for configuration changes |
-| `stfrcontrolp04pooja01` | Comparison account used to test detection scope |
+| `stfrcustp04pooja01` | Primary monitored storage account |
+| `stfrcontrolp04pooja01` | Comparison storage account used for detection exclusion validation |
 
-The comparison account was important because I wanted to check that the detection logic identified changes to the intended account rather than matching unrelated storage resources.
+The primary storage account was selected as the monitoring target. The comparison account was used to test whether the detection logic correctly excluded activity outside the monitored resource scope.
 
-## 5. Monitoring Readiness
+## 5. Monitoring Readiness Assessment
 
 The environment was prepared to support the following monitoring activities:
 
-- Collect Azure management activity through the Azure Activity data connector.
-- Send the activity records to the Log Analytics workspace.
-- Review incoming records in the `AzureActivity` table.
-- Use KQL to identify successful storage account-level write operations.
-- Configure Microsoft Sentinel analytics rules.
-- Investigate alerts and incidents generated during controlled testing.
+- Collect Azure Activity Logs through the Azure Activity data connector.
+- Store and query activity records in the Log Analytics Workspace using the `AzureActivity` table.
+- Identify successful storage account-level write operations.
+- Develop Microsoft Sentinel analytics rules to detect relevant configuration changes.
+- Generate alerts and incidents for investigation.
+- Validate detection scope using the primary and comparison storage accounts.
+
+Detailed connector configuration, detection logic, and validation results are documented in their respective implementation and validation files.
+
+![Microsoft Sentinel connected to the Log Analytics Workspace](../Screenshots-Sanitized/03-Sentinel-Workspace-Connected.png)
 
 ## 6. Assessment Outcome
 
-The Azure environment was successfully prepared for the Sentinel storage monitoring project.
+The Azure environment was prepared for Project 04 implementation.
 
-The resource group, Log Analytics workspace, storage accounts and Microsoft Sentinel provided the foundation for the implementation and detection stages.
+The assessment established the required resource group, Log Analytics Workspace, storage accounts, and Microsoft Sentinel workspace connection. These resources provided the foundation for Azure Activity Log collection, storage account change detection, and security investigation.
 
 ## 7. Supporting Evidence
 
-Screenshots showing the Azure subscription, resource group, Log Analytics workspace and Microsoft Sentinel configuration will be added in the evidence documentation stage.
+The screenshots included in this document demonstrate the workspace deployment, workspace configuration, and Microsoft Sentinel connection.
 
-
+Additional evidence relating to Azure Activity ingestion, analytics rules, detection results, incidents, and storage access validation is maintained in the project evidence folder and referenced in the relevant implementation and validation documentation.
