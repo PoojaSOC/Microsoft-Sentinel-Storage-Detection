@@ -1,0 +1,4 @@
+Test ID,Test Scenario,Expected Result,Actual Result,Outcome,Notes
+V01,Successful account-level write operation on monitored storage account stfrcustp04pooja01,Microsoft Sentinel should detect the successful write and generate an incident,Incident generated,Pass,Authorised security testing activity
+V02,Second successful account-level write operation on monitored storage account stfrcustp04pooja01,Microsoft Sentinel should detect the successful write and generate an incident,Incident generated,Pass,Authorised security testing activity
+V03,Upload and download test file soc-validation.txt in private container lab-validation,Confirm the blob data-plane test is separate from account-level management write detection,Upload and download completed successfully with HTTP 200,Pass,Separate data-plane test; not an account-level write detection
