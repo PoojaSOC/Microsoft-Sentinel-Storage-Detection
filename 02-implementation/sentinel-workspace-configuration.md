@@ -22,16 +22,28 @@ I used a dedicated Log Analytics workspace for the project.
 I enabled Microsoft Sentinel on the Log Analytics workspace.
 
 This provided the security monitoring environment needed to create KQL detection queries, configure analytics rules and investigate generated incidents.
+* Microsoft Sentinel successfully connected to the project workspace.*
+
+![Microsoft Sentinel connected to the Log Analytics Workspace](../Screenshots-Sanitized/03-Sentinel-Workspace-Connected.png)
+
+* Workspace connection details in Microsoft Sentinel.*
+
+![Microsoft Sentinel workspace connection details](../Screenshots-Sanitized/08-sentinel-workspace-connection-details.png)
 
 ## 4. Azure Activity Data Connector
 
-I installed the Azure Activity data connector in Microsoft Sentinel to collect administrative activity from the Azure environment.
+I installed and configured the Azure Activity data connector in Microsoft Sentinel to collect administrative activity from the Azure environment.
 
 The connector provides visibility into operations performed on Azure resources, including resource creation and configuration changes.
 
 After configuring the connector, I checked the `AzureActivity` table in the Log Analytics workspace.
 
 Initially, the query returned no results. I allowed time for data ingestion and checked again. Azure Activity records subsequently became available.
+
+* Azure Activity records successfully appearing in the Log Analytics workspace.*
+![Live Azure Activity records ingested into the workspace](../Screenshots-Sanitized/03-live-azure-activity-ingestion.png)
+
+
 
 ## 5. KQL Ingestion Validation
 
@@ -74,7 +86,7 @@ I used this information when developing the detection logic for successful stora
 
 ## 7. Data Collection Verification
 
-The appearance of records in the `AzureActivity` table confirmed that the connector was collecting data in the workspace.
+The appearance of records in the `AzureActivity` table confirmed that Azure Activity data was reaching the workspace.
 
 The initial absence of results was an important troubleshooting observation. It highlighted the need to allow for ingestion time and verify the data before assuming that the connector was not working.
 
@@ -82,6 +94,6 @@ The initial absence of results was an important troubleshooting observation. It 
 
 The Log Analytics workspace and Microsoft Sentinel were configured for Project 04.
 
-The Azure Activity connector was installed, and records were successfully received in the `AzureActivity` table. I also reviewed the key fields needed for monitoring and investigating Azure administrative operations.
+The Azure Activity data connector was configured, and records were successfully received in the `AzureActivity` table. I also reviewed the key fields needed for monitoring and investigating Azure administrative operations.
 
 This completed the workspace and data collection preparation. The next stage was to develop and validate the KQL detection for successful account-level write operations affecting the monitored storage account.
