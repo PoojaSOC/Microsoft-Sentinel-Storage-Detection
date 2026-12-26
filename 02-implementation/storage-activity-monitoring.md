@@ -52,6 +52,14 @@ The resource scope was important because the project was designed to detect chan
 
 I also reviewed the `Authorization.scope` information when identifying the target resource in the activity records.
 
+**Monitored and comparison storage account validation**
+
+![Monitored versus comparison storage account validation](../Screenshots-Sanitized/08-monitored-vs-comparison-account-validation.png)
+
+**Exact monitored storage account detection**
+
+![Exact monitored account detection](../Screenshots-Sanitized/09-exact-monitored-account-detection.png)
+
 ## 5. Controlled Write Testing
 
 I performed two authorised storage account-level write tests against the monitored storage account.
@@ -59,6 +67,10 @@ I performed two authorised storage account-level write tests against the monitor
 The purpose was to generate real Azure Activity records and check whether the detection logic could identify the expected operation.
 
 The tests were performed against dedicated laboratory resources. No real customer data was used.
+
+**Successful live storage account write detection**
+
+![Annotated successful live storage account write detection](../Screenshots-Sanitized/04-positive-live-storage-write-detection-annotated.png)
 
 ## 6. Activity Investigation
 
@@ -73,6 +85,14 @@ The investigation focused on confirming:
 
 These checks helped establish whether the activity matched the intended detection conditions.
 
+**Sentinel alert details and query evidence**
+
+![Sentinel alert details and query evidence](../Screenshots-Sanitized/12-sentinel-alert-details-and-query-evidence.png)
+
+**Azure Activity event details that triggered the alert**
+
+![Azure Activity event details](../Screenshots-Sanitized/13-alert-triggering-event-details.png)
+
 ## 7. Management-Plane and Data-Plane Activity
 
 During the project, I also performed a controlled blob upload and download using the `lab-validation` container and the test file `soc-validation.txt`.
@@ -82,6 +102,14 @@ The download completed successfully with HTTP 200.
 This activity belongs to the storage data plane. It is different from the management-plane storage account write operations targeted by the Sentinel detection.
 
 Keeping these activity types separate helped me understand the difference between monitoring changes to a storage account's configuration and monitoring access to the data stored inside it.
+
+**Successful Blob data access validation**
+
+![Successful Blob data access validation](../Screenshots-Sanitized/14-blob-data-access-validation-success.png)
+
+**Validation file successfully downloaded**
+
+![Validation file downloaded successfully](../Screenshots-Sanitized/15-blob-validation-file-downloaded.png)
 
 ## 8. Outcome
 
