@@ -1,159 +1,160 @@
-# Microsoft Sentinel – Sensitive Azure Storage Change Detection
+# Microsoft Sentinel — Azure Security Operations & Threat Detection
 
-## 1. Project Overview
+<p align="center">
+  <img src="https://img.shields.io/badge/Microsoft-Sentinel-6B4FBB?logo=microsoft&logoColor=white" />
+  <img src="https://img.shields.io/badge/Cloud-Azure-0078D4?logo=microsoftazure&logoColor=white" />
+  <img src="https://img.shields.io/badge/Query-KQL-0078D4" />
+  <img src="https://img.shields.io/badge/Focus-SOC%20Monitoring-2E8B57" />
+</p>
 
-This project demonstrates how Microsoft Sentinel can detect successful management-plane changes to a designated Azure Storage account.
+##  Executive Summary
 
-The scenario is based on FinRetail Global, where the Security Operations Centre (SOC) needs visibility into changes made to a sensitive customer-data storage account.
+This project focuses on building and validating a Microsoft Sentinel detection to monitor successful management-plane changes to a sensitive Azure Storage Account.
 
-The detection uses Azure Activity logs and a scheduled analytics rule to identify successful storage-account-level write operations that require security review.
+Using Azure Activity logs and Kusto Query Language (KQL), the solution identifies successful storage-account-level write operations against a designated customer-data storage account and generates security incidents for SOC investigation.
 
-**Case Reference:** FR-SENT-04
+**Project Case Reference:** `FR-SENT-04`
 
-## 2. Business Objective
+##  Business Scenario
 
-The main objective is to help the SOC identify completed administrative changes to a sensitive Azure Storage account.
+FinRetail Global stores sensitive customer information in Azure Storage. The organisation requires its Security Operations Centre (SOC) to identify successful administrative changes to the designated storage account.
 
-The detection is designed to:
+The project implements monitoring that distinguishes the sensitive storage account from a comparison account and helps analysts investigate whether detected changes are authorised.
 
-- Monitor successful storage-account-level write operations.
-- Identify changes affecting the designated monitored storage account.
-- Exclude changes to a comparison storage account.
-- Exclude started, failed and child-resource operations.
-- Provide useful event details for investigation and incident triage.
-- Support comparison of observed activity with approved change records.
+##  Project Objectives
 
-A successful write event is an investigation signal. It does not, by itself, prove that an account was compromised or that customer data was exposed.
+- Monitor Azure Storage Account management activity.
+- Detect successful account-level write operations.
+- Identify changes affecting the designated sensitive storage account.
+- Exclude failed operations, child-resource changes and unrelated accounts.
+- Generate Microsoft Sentinel incidents for investigation.
+- Validate detection through controlled administrative activity.
 
-## 3. Project Scope
 
-The lab uses two Azure Storage accounts:
 
-| Account | Purpose |
+##  Project Architecture – Microsoft Sentinel Storage Change Detection
+
+The architecture below illustrates the end-to-end monitoring workflow, from controlled Azure Storage Account changes through log collection and Sentinel detection to SOC incident investigation.
+
+```mermaid
+flowchart TD
+    A["👨‍💻 Azure Administrator<br/>Controlled Administrative Changes"]
+
+    A --> B["🗄️ Monitored Storage Account<br/>stfrcustp04pooja01"]
+    A --> C["🗄️ Comparison Storage Account<br/>stfrcontrolp04pooja01"]
+
+    B --> D["📋 Azure Activity Logs"]
+    C --> D
+
+    D --> E["📊 Log Analytics Workspace<br/>law-fr-soc-p04"]
+
+    E --> F["🛡️ Microsoft Sentinel"]
+    F --> G["🔎 KQL Detection Query<br/>Successful Account-Level Writes"]
+
+    G --> H["⏱️ Scheduled Analytics Rule<br/>5-Minute Frequency"]
+
+    H --> I["🚨 Security Incidents<br/>2 Incidents Generated"]
+
+    I --> J["👩‍💻 SOC Analyst Investigation"]
+
+    J --> K{"Authorised Test Activity?"}
+
+    K -->|Yes| L["✅ Benign Positive<br/>Security Testing"]
+
+    K -->|No / Unknown| M["🔍 Further Investigation<br/>Verify Change Approval"]
+
+    C -.-> N["Excluded from Monitored<br/>Account Detection Scope"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B fill:#d1fae5,stroke:#059669,color:#065f46
+    style C fill:#fef3c7,stroke:#d97706,color:#92400e
+    style D fill:#e0e7ff,stroke:#4f46e5,color:#312e81
+    style E fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style F fill:#ddd6fe,stroke:#6d28d9,color:#4c1d95
+    style G fill:#cffafe,stroke:#0891b2,color:#164e63
+    style H fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style I fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    style J fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    style K fill:#fef3c7,stroke:#d97706,color:#92400e
+    style L fill:#d1fae5,stroke:#059669,color:#065f46
+    style M fill:#ffedd5,stroke:#ea580c,color:#9a3412
+    style N fill:#fef3c7,stroke:#d97706,color:#92400e
+```
+
+##  Project Roadmap
+
+| Phase | Project Activity                       | Status           |
+| ----- | -------------------------------------- | ---------------- |
+| 01    | Business requirements and scope        | 🔄 Documentation |
+| 02    | Azure resource and storage setup       | ✅ Complete       |
+| 03    | Log Analytics and Sentinel integration | ✅ Complete       |
+| 04    | Azure Activity log ingestion           | ✅ Complete       |
+| 05    | KQL detection development              | ✅ Complete       |
+| 06    | Scheduled analytics rule deployment    | ✅ Complete       |
+| 07    | Incident generation and investigation  | ✅ Complete       |
+
+
+##  Practical Implementation & Evidence
+
+| Implementation Area    | Work Performed                                                             |
+| ---------------------- | -------------------------------------------------------------------------- |
+| Azure Environment      | Created resource group and Log Analytics workspace                         |
+| Azure Storage          | Configured monitored and comparison storage accounts                       |
+| Microsoft Sentinel     | Enabled Sentinel in the Log Analytics workspace                            |
+| Data Collection        | Connected Azure Activity data connector                                    |
+| Detection Engineering  | Developed KQL to identify successful storage-account-level writes          |
+| Analytics Rule         | Created and enabled a scheduled detection rule                             |
+| Incident Investigation | Generated and reviewed two Sentinel incidents                              |
+| Validation             | Classified authorised test incidents as Benign Positive – Security testing |
+
+Detailed implementation records, KQL and sanitised screenshots will be linked from the project documentation folders.
+
+##  Detection & Validation Results
+
+| Validation Activity | Result |
 |---|---|
-| Monitored storage account | Represents the sensitive customer-data storage account. |
-| Comparison storage account | Used to verify that unrelated storage-account changes are excluded. |
+| Controlled storage write tests | ✅ 2 completed |
+| Sentinel incidents generated | ✅ 2 incidents |
+| Incident classification | Benign Positive |
+| Investigation determination | Security testing |
+| Comparison account | Excluded from detection scope |
+| Blob access verification | Checked using storage diagnostic logs |
 
-The project focuses on **management-plane activity** recorded in the `AzureActivity` table.
+Both incidents were generated through authorised testing and reviewed in Microsoft Sentinel. The results demonstrate that the detection successfully responded to the controlled management-plane write operations.
 
-It also includes a separate storage access check to help distinguish configuration changes from data-plane activity.
+> **Note:** A successful storage-account write is an investigation signal, not proof of malicious activity or compromise.
 
-Storage account names and other tenant-specific identifiers are represented using consistent aliases in this public repository.
 
-## 4. Tools and Technologies
+##  Technologies Used
 
-- Microsoft Azure
-- Microsoft Sentinel
-- Azure Log Analytics Workspace
-- Azure Activity logs
-- Kusto Query Language (KQL)
-- Microsoft Defender portal / Azure portal
-- GitHub
+| Technology                    | Purpose                                       |
+| ----------------------------- | --------------------------------------------- |
+| Microsoft Azure               | Cloud infrastructure                          |
+| Azure Storage Account         | Storage resources under monitoring            |
+| Azure Monitor / Activity Logs | Management activity collection                |
+| Log Analytics Workspace       | Centralised log storage and querying          |
+| Microsoft Sentinel            | SIEM and incident management                  |
+| Kusto Query Language (KQL)    | Detection query development                   |
+| GitHub                        | Project documentation and evidence management |
 
-## 5. Lab Environment and Setup
 
-The practical environment used:
+##  Security Considerations
 
-- Azure resource group: `rg-fr-soc-p04`
-- Log Analytics workspace: `law-fr-soc-p04`
-- Azure Activity data connector connected to Microsoft Sentinel
-- Two private Azure Storage accounts: one monitored account and one comparison account
-- Private blob container: `lab-validation`
+- Testing was performed using authorised administrative activity.
+- Storage configuration and access checks are documented separately.
+- Public evidence must be sanitised to remove sensitive identifiers.
+- Synthetic test data is distinguished from live Azure activity.
+- A successful storage-account write is an investigation signal, not proof of data exposure.
 
-The Azure Activity data connector was configured and activity records were verified in the `AzureActivity` table.
 
-The scheduled analytics rule was created in Microsoft Sentinel:
+##  Project Information
 
-**Rule name:** `FR-P04 | Sensitive Storage Account Write`
+**Project:** Microsoft Sentinel Storage Change Detection
 
-**Rule configuration:**
-- Severity: Medium
-- Run frequency: Every 5 minutes
-- Lookup period: 5 minutes
-- Alert threshold: Greater than 0 results
-- Event grouping: One alert per event
-- Incident creation: Enabled
-- Alert suppression: Off
-- Automated response: Not configured
+**Focus Areas:** Cloud Security | SIEM | KQL | Detection Engineering | Incident Investigation
 
-## 6. Detection Logic
+**Environment:** Microsoft Azure
 
-The detection query is stored in:
 
-`sentinel-detection/03-detection/storage-account-write.kql`
 
-The query examines Azure Activity records and filters for successful storage-account-level write operations affecting the monitored storage account.
-
-The detection considers:
-
-- Event timestamp (`TimeGenerated`)
-- Operation name (`OperationNameValue`)
-- Activity status (`ActivityStatusValue`)
-- Caller
-- Resource ID
-- Correlation ID
-- Resource scope
-
-The query uses the monitored resource scope to avoid matching the comparison account or child-resource operations.
-
-## 7. Validation and Testing
-
-The detection was tested using controlled administrative activity in the Azure lab.
-
-The practical validation included:
-
-- Confirming that Azure Activity records reached the Log Analytics workspace.
-- Checking successful storage-account-level write events.
-- Performing two authorised write tests against the monitored storage account.
-- Confirming that Microsoft Sentinel generated two incidents.
-- Reviewing both incidents and classifying the activity as **Benign Positive**, with the determination **Security testing**.
-- Performing a separate blob upload and download check using test content in the private `lab-validation` container.
-
-The blob access check was a separate data-plane validation. It was not treated as proof of a management-plane storage-account write.
-
-## 8. Live Lab Observations and Synthetic Data
-
-This project distinguishes between two types of evidence.
-
-**Live lab observations**
-
-These include Azure Activity records, the deployed analytics rule, the two incidents generated by authorised testing, and the separate storage blob access check.
-
-**Synthetic case-study data**
-
-The supplied case-study records use fictional actors and a defined event window. They are intended for testing query logic and comparing observed activity with approved changes.
-
-Synthetic records are not presented as real Azure activity or actual user identities.
-
-## 9. Evidence and Project Documentation
-
-The detailed project documentation and supporting evidence are organised in the `sentinel-detection/` folder.
-
-The folder contains:
-
-- `01-requirement/` – Business requirement and detection scope.
-- `02-implementation/` – Lab implementation details.
-- `03-detection/` – KQL detection query and analytics rule specification.
-- `04-validation/` – Validation results and incident triage.
-- `05-evidence/` – Sanitised screenshots and supporting evidence.
-
-Screenshots will be reviewed and sanitised before being added to this public repository.
-
-## 10. Limitations and Security Considerations
-
-- A successful management-plane write does not automatically indicate malicious activity.
-- An alert must be reviewed against approved change records and other available evidence.
-- Azure Activity ingestion and rule evaluation can introduce delays.
-- Scheduled lookback windows may overlap, so duplicate detection must be considered.
-- A point-in-time storage configuration check does not prove that the same configuration existed throughout the entire event window.
-- Management-plane activity and data-plane access are different types of activity and must be investigated separately.
-- Public evidence must not expose real subscription IDs, tenant details, caller addresses, network identifiers, secrets or other sensitive information.
-
-## 11. Project Outcome
-
-The project demonstrates how Microsoft Sentinel can monitor successful administrative changes to a sensitive Azure Storage account, apply precise resource scoping, generate incidents and support analyst investigation.
-
-It also demonstrates the importance of validating detections, checking authorisation and documenting the difference between management-plane changes and actual storage data access.
-
----
 
