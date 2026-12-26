@@ -4,11 +4,11 @@
 
 | Setting | Configuration |
 |---|---|
-| Rule name | FR-P04 \| Sensitive Storage Account Write |
-| Data source | AzureActivity |
+| Rule name | `FR-P04 \| Sensitive Storage Account Write` |
+| Data source | `AzureActivity` |
 | Monitored storage account | `stfrcustp04pooja01` |
 | Operation | `MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE` |
-| Activity status | Success |
+| Activity status | `Success` |
 | Severity | Medium |
 | Rule status | Enabled |
 
@@ -37,13 +37,17 @@ The detection logic applies these conditions:
 
 This keeps the detection focused on successful write activity affecting the designated storage account.
 
+**KQL analytics query validation**
+
+![Analytics rule query validation](../Screenshots-Sanitized/05-analytics-rule-query-validation.png)
+
 ## 4. Analytics Rule Configuration
 
 The following settings were applied when creating the Microsoft Sentinel scheduled analytics rule.
 
 | Configuration | Value |
 |---|---|
-| Rule name | FR-P04 \| Sensitive Storage Account Write |
+| Rule name | `FR-P04 \| Sensitive Storage Account Write` |
 | Severity | Medium |
 | Run query every | 5 minutes |
 | Lookup data from the last | 5 minutes |
@@ -53,15 +57,25 @@ The following settings were applied when creating the Microsoft Sentinel schedul
 | Alert suppression | Disabled |
 | Automated response | Not configured |
 
+**Microsoft Sentinel analytics rule created successfully**
+
+![Analytics rule created successfully](../Screenshots-Sanitized/06-analytics-rule-created-successfully.png)
+
 ## 5. Alert and Incident Handling
 
 When the query returns one or more matching records, Microsoft Sentinel generates alerts according to the configured event grouping.
 
 Incident creation is enabled so that generated alerts can be investigated in the Sentinel incidents experience.
 
-During the practical validation, two successful account-level write tests were performed against the monitored storage account. Microsoft Sentinel generated two incidents from these tests.
+During practical validation, two successful account-level write tests were performed against the monitored storage account. Microsoft Sentinel generated two incidents from these tests.
 
 Both incidents were reviewed and classified as **Benign Positive**, with the determination recorded as **Security testing**.
+
+**Microsoft Sentinel incident created from detection activity**
+
+![Sentinel incident created](../Screenshots-Sanitized/10-sentinel-incident-created.png)
+
+Detailed incident investigation, classification and supporting evidence are documented in `incident-triage.md`.
 
 ## 6. Investigation Considerations
 
@@ -88,6 +102,8 @@ Analysts should consider ingestion delays, event timing and possible duplicate a
 
 ## 8. Outcome
 
-The scheduled analytics rule was created and enabled in Microsoft Sentinel. The two successful authorised write tests generated incidents, demonstrating that the detection logic matched the tested activity.
+The scheduled analytics rule was created and enabled in Microsoft Sentinel.
+
+The two successful write tests against the monitored storage account generated incidents, demonstrating that the detection logic matched the tested activity.
 
 The incidents were reviewed and classified as benign security testing activity.
