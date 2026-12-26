@@ -28,6 +28,10 @@ A successful storage-account write was recorded at 01:03 UTC.
 
 The activity matched approved change CHG-4820, which authorised an update to the classification tag while storage remained private.
 
+**Approved change reconciliation evidence**
+
+![Approved change reconciliation](../Screenshots-Sanitized/04-approved-change-reconciliation.png)
+
 **Assessment:** The activity was consistent with the supplied change approval.
 
 ## 3. Successful Write Without Matching Approval
@@ -74,7 +78,11 @@ Storage security checks were recorded at three observation points.
 | 01:17 | Private validation container |
 | 01:29 | Anonymous access denied |
 
-These observations support the conclusion that the storage environment was configured securely at the respective observation times.
+These observations support the conclusion that the storage environment had the recorded security settings at the respective observation times.
+
+**Storage security validation results**
+
+![Storage security checks results](../Screenshots-Sanitized/04-storage-security-checks-results.png)
 
 However, they do not prove that the configuration remained unchanged throughout the entire investigation window. They also do not establish whether customer data was accessed.
 
@@ -87,6 +95,10 @@ The investigation produced the following outcomes:
 3. Verify the 01:12 UTC activity with the relevant change owner and obtain supporting approval evidence if available.
 4. Review the 01:14 UTC tag operation separately.
 5. Do not classify an event as malicious solely because it generated an alert.
+
+**Sentinel incident activity history**
+
+![Sentinel incident activity history](../Screenshots-Sanitized/07-incident-activity-history.png)
 
 ## 7. Conclusion
 
@@ -105,6 +117,6 @@ The investigation demonstrates the importance of correlating cloud activity logs
 
 ## 9. Supporting Evidence
 
-Supporting screenshots will be maintained in the project's sanitised evidence directory.
+The screenshots embedded in this document provide evidence of the approved change reconciliation, storage security checks and Sentinel incident activity history.
 
-Evidence should demonstrate the relevant Azure Activity events, approval reconciliation findings and storage security validation results.
+Additional supporting evidence is maintained in the project's `Screenshots-Sanitized` directory.
